@@ -1,22 +1,16 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Shravani Karra's website
 
-# Run and deploy your AI Studio app
+Live at https://shravfolio-ai-powered-portfolio.vercel.app
 
-This contains everything you need to run your app locally.
+A one-page site built with React, TypeScript and Vite. It needs no API keys.
 
-View your app in AI Studio: https://ai.studio/apps/drive/1TcAFspUUC8WO3EWG8PYNjZratLGcBqAy
+## Update the content
 
-## Run Locally
+Most of the text is in `src/content.ts`: story, projects, tools and writing. The opening and the featured project are in `src/App.tsx`.
 
-**Prerequisites:**  Node.js
+## Run it
 
-
-1. Install dependencies:
-   `npm install`
-2. Add your Gemini key in a local env file: create `.env.local` with `VITE_GEMINI_API_KEY=your_key_here`
-3. Run the app:
-   `npm run dev`
-
-On Vercel: set `VITE_GEMINI_API_KEY` in Project Settings → Environment Variables (no server-side key needed since this is a client-only app).
+```bash
+npm install
+npm run dev
+```

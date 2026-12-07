@@ -10,20 +10,15 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@google/genai": "^1.33.0",
-    "d3": "^7.9.0",
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-helmet-async": "^2.0.5",
-    "react-router-dom": "^7.10.1"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@types/d3": "^7.4.3",
     "@types/node": "^25.0.2",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
-    "globals": "^15.9.0",
     "typescript": "^5.5.3",
     "vite": "^5.4.1"
   }

@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/about", "destination": "/#story", "permanent": false },
+    { "source": "/systems", "destination": "/#tools", "permanent": false },
+    { "source": "/models", "destination": "/#work", "permanent": false },
+    { "source": "/writing", "destination": "/#writing", "permanent": false }
+  ]
+}
