@@ -4,8 +4,8 @@ import { callTimes, person } from './content';
 
 const kinds = [
   { id: 'recruiter', label: 'I’m a recruiter and want to reach out', title: 'Recruiting call', reply: 'Happy to hear about it.' },
-  { id: 'data', label: 'I’m a fellow data or stats enthusiast', title: 'Data and stats chat', reply: 'Always good to meet another one.' },
-  { id: 'other', label: 'Something else', title: 'Chat', reply: 'Now I’m curious.' },
+  { id: 'data', label: 'I’m a fellow data or stats enthusiast', title: 'Data and stats chat', reply: 'Always good to meet another one!' },
+  { id: 'other', label: 'Something else', title: 'Chat', reply: 'Now I’m curious!' },
 ];
 
 const MINUTES = 30;
@@ -85,7 +85,7 @@ export default function Chat() {
 
   return (
     <div className="chat">
-      <p className="hello">Hi {name.trim().split(' ')[0]}. {who.reply}</p>
+      <p className="hello">Hi {name.trim().split(' ')[0]}! {who.reply}</p>
       <fieldset>
         <legend>Pick a day</legend>
         <div className="slots">

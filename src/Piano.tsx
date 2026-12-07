@@ -58,7 +58,7 @@ export default function Piano() {
           <button key={b.note} {...key(b.note)} className="black" style={{ left: `${(b.after + 1) * (100 / white.length)}%` }} />
         ))}
       </div>
-      <figcaption>Go on, play something.</figcaption>
+      <figcaption>Go on, play something!</figcaption>
     </figure>
   );
 }

@@ -25,7 +25,7 @@ export const places: Place[] = [
     name: 'Hyderabad',
     at: [78.49, 17.39],
     side: 'right',
-    parts: [{ when: 'Where it starts', text: 'I was born here.' }],
+    parts: [{ when: 'Where it starts', text: 'I was born here!' }],
   },
   {
     id: 'manipal',
@@ -49,7 +49,7 @@ export const places: Place[] = [
     name: 'Nanjing',
     at: [118.8, 32.06],
     side: 'above',
-    parts: [{ when: 'While at KPMG', text: 'A trip to China for an HSBC project.' }],
+    parts: [{ when: 'While at KPMG', text: 'A trip to China for an HSBC project!' }],
   },
   {
     id: 'durham',
@@ -59,7 +59,7 @@ export const places: Place[] = [
     parts: [
       {
         when: 'Duke, 2023 to 2024',
-        text: 'A master’s in quantitative management, studying financial products. I loved being a TA for Fraud Analytics, and I loved the basketball games. Go Blue Devils.',
+        text: 'A master’s in quantitative management, studying financial products. I loved being a TA for Fraud Analytics, and I loved the basketball games. GO BLUE DEVILS!',
       },
     ],
   },
