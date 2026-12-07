@@ -1,6 +1,6 @@
 # Shravani Karra's website
 
-Live at https://shravfolio-ai-powered-portfolio.vercel.app
+Live at https://shrav-folio.vercel.app
 
 A one-page site built with React, TypeScript and Vite. It needs no API keys.
 
