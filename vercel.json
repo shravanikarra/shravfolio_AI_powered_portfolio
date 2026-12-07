@@ -1,8 +1,8 @@
 {
   "redirects": [
-    { "source": "/about", "destination": "/#story", "permanent": false },
-    { "source": "/systems", "destination": "/#tools", "permanent": false },
-    { "source": "/models", "destination": "/#work", "permanent": false },
-    { "source": "/writing", "destination": "/#writing", "permanent": false }
+    { "source": "/about", "destination": "/#top", "permanent": false },
+    { "source": "/systems", "destination": "/#blog", "permanent": false },
+    { "source": "/models", "destination": "/#projects", "permanent": false },
+    { "source": "/writing", "destination": "/#blog", "permanent": false }
   ]
 }

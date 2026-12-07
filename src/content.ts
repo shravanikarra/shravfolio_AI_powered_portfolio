@@ -8,99 +8,110 @@ export const person = {
   medium: 'https://medium.com/@kindlingthoughts',
 };
 
-export interface Stop {
-  place: string;
-  when?: string;
-  text: string;
+// Call times offered on the site, as [hour, minute] in Palo Alto. Weekdays only.
+export const callTimes: [number, number][] = [[12, 0], [12, 30], [17, 0], [17, 30], [18, 0]];
+
+export interface Place {
+  id: string;
+  name: string;
   at: [number, number]; // longitude, latitude
-  zoom: number;
+  side: 'left' | 'right' | 'above' | 'below'; // where its label sits on the map
+  parts: { when: string; text: string }[];
 }
 
-const bangalore: [number, number] = [77.59, 12.97];
-
-export const journey: Stop[] = [
+export const places: Place[] = [
   {
-    place: 'Hyderabad',
-    text: 'I was born here, and this is where the route begins.',
+    id: 'hyderabad',
+    name: 'Hyderabad',
     at: [78.49, 17.39],
-    zoom: 2.6,
+    side: 'above',
+    parts: [{ when: 'Where it starts', text: 'I was born here.' }],
   },
   {
-    place: 'Manipal',
-    when: '2014 to 2018',
-    text: 'Four years of instrumentation and control engineering: sensors, signals, and machines that have to measure things right.',
+    id: 'manipal',
+    name: 'Manipal',
     at: [74.79, 13.35],
-    zoom: 3.4,
+    side: 'left',
+    parts: [{ when: '2014 to 2018', text: 'Engineering, in instrumentation and control.' }],
   },
   {
-    place: 'Bangalore',
-    when: '2018 to 2019',
-    text: 'My first job, at KPMG, building data pipelines for consumer goods, pharma and financial clients.',
-    at: bangalore,
-    zoom: 3.4,
+    id: 'bangalore',
+    name: 'Bangalore',
+    at: [77.59, 12.97],
+    side: 'right',
+    parts: [
+      { when: 'KPMG, 2018 to 2019', text: 'My first job, working with various banks and other clients.' },
+      { when: 'Goldman Sachs, 2020 to 2023', text: 'My next stop was one of those banks, on the Global Markets data engineering team.' },
+    ],
   },
   {
-    place: 'Nanjing',
-    when: 'While at KPMG',
-    text: 'I was one of the youngest people at KPMG India to be sent here, to work with a global bank.',
+    id: 'nanjing',
+    name: 'Nanjing',
     at: [118.8, 32.06],
-    zoom: 1.5,
+    side: 'above',
+    parts: [{ when: 'While at KPMG', text: 'A trip to China for an HSBC project.' }],
   },
   {
-    place: 'Bangalore, again',
-    when: '2020 to 2023',
-    text: 'Goldman Sachs, building metrics for Global Markets. I saw how many smart investments were not open to everyone.',
-    at: bangalore,
-    zoom: 1.7,
-  },
-  {
-    place: 'Durham, North Carolina',
-    when: '2023 to 2024',
-    text: 'A master’s at Duke, and a spell as teaching assistant for Fraud Analytics. Go Blue Devils.',
+    id: 'durham',
+    name: 'Durham',
     at: [-78.9, 35.99],
-    zoom: 1.15,
+    side: 'right',
+    parts: [
+      {
+        when: 'Duke, 2023 to 2024',
+        text: 'A master’s in quantitative management, studying financial products. I loved being a TA for Fraud Analytics, and I loved the basketball games. Go Blue Devils.',
+      },
+    ],
   },
   {
-    place: 'Normal, Illinois',
-    when: 'From 2024, for two years',
-    text: 'Inside Rivian’s factory, linking its data from the ground up. When a station wasn’t sending data, I sometimes fixed the PLC that runs it myself. Then I moved into factory quality.',
+    id: 'normal',
+    name: 'Normal, Illinois',
     at: [-88.99, 40.51],
-    zoom: 2.4,
+    side: 'above',
+    parts: [{ when: 'Rivian, from 2024', text: 'Two years at the factory, working with cross-functional teams on its data, and then on factory quality.' }],
   },
   {
-    place: 'Palo Alto, California',
-    when: 'Now',
-    text: 'Senior Data Scientist in field quality and reliability. I used to study how vehicles get built. Now I study how they hold up on the road.',
+    id: 'palo-alto',
+    name: 'Palo Alto',
     at: [-122.14, 37.44],
-    zoom: 2,
+    side: 'below',
+    parts: [{ when: 'Rivian, now', text: 'Senior Data Scientist in field quality and reliability.' }],
   },
 ];
 
-export interface Change {
-  result: string;
+// The order I travelled in. Bangalore comes up twice.
+export const route = ['hyderabad', 'manipal', 'bangalore', 'nanjing', 'bangalore', 'durham', 'normal', 'palo-alto'];
+
+export interface Job {
+  what: string;
   how: string;
   where: string;
 }
 
-export const changes: Change[] = [
+export const jobs: Job[] = [
   {
-    result: 'Three teams work from one set of defect data',
-    how: 'I designed the model that links each failure to its part, vehicle and supplier. Inspection, factory and field teams all use it.',
-    where: 'Rivian',
-  },
-  {
-    result: 'Problems took 30% less time to contain',
-    how: 'I automated daily defect reporting for a vehicle launch and sent each alert to the right people.',
-    where: 'Rivian',
-  },
-  {
-    result: '50% more people used the dashboards',
-    how: 'I redesigned them so anyone could go from the summary down to the detail behind it.',
+    what: 'Data models for Global Markets',
+    how: 'End to end, from raw data to fact, dimension and aggregate tables, for Prime Brokerage, Synthetics and Equities.',
     where: 'Goldman Sachs',
   },
   {
-    result: 'HR data arrived with 70% less delay',
-    how: 'I found and fixed the data quality problems that were holding it up.',
+    what: 'Estimating warranty costs',
+    how: 'Weibull and power-law models of when parts fail, which Finance uses for its projections.',
+    where: 'Rivian',
+  },
+  {
+    what: 'Linking defect data',
+    how: 'Connecting each failure to its part, vehicle and supplier, so inspection, factory and field teams can look at the same thing.',
+    where: 'Rivian',
+  },
+  {
+    what: 'Factory data and the metrics on top',
+    how: 'Getting station data recorded, then building raw, silver and gold models in Databricks. Working with the shops on downtime, defects per unit and first pass yield, and adjusting the OPR formula to reflect downtime.',
+    where: 'Rivian',
+  },
+  {
+    what: 'Pipelines for banks and other clients',
+    how: 'Consumer goods and pharma too, and a lot of tracking down data quality problems.',
     where: 'KPMG',
   },
 ];
@@ -114,12 +125,6 @@ export interface Work {
 
 export const work: Work[] = [
   {
-    question: 'Which leads will become paying customers?',
-    answer: 'A logistic regression model on 9,240 leads, with cutoffs for a wide or a narrow outreach list.',
-    year: '2023',
-    url: 'https://github.com/shravanikarra/lead_scoring',
-  },
-  {
     question: 'Who is likely to default on a loan?',
     answer: 'Random forest, XGBoost and neural network classifiers compared on Lending Club data.',
     year: '2023',
@@ -130,6 +135,12 @@ export const work: Work[] = [
     answer: 'Monte Carlo simulation with GARCH volatility and LSTM models, to capture the extreme days that simple methods miss.',
     year: '2025',
     url: 'https://github.com/shravanikarra/asset_return_simulation',
+  },
+  {
+    question: 'Which leads will become paying customers?',
+    answer: 'A logistic regression model on 9,240 leads, with cutoffs for a wide or a narrow outreach list.',
+    year: '2023',
+    url: 'https://github.com/shravanikarra/lead_scoring',
   },
   {
     question: 'How much will a retailer sell next?',

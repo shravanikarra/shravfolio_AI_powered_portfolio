@@ -1,50 +1,62 @@
+import Chat from './Chat';
 import Interval from './Interval';
-import Journey from './Journey';
-import { changes, person, tools, work, writing } from './content';
+import Piano from './Piano';
+import RouteMap from './RouteMap';
+import { jobs, person, tools, work, writing } from './content';
 
 const SELLOFF = 'https://github.com/shravanikarra/big-selloff-next-day';
 
 export default function App() {
   return (
     <>
-      <a className="skip" href="#me">Skip the journey</a>
-      <header className="hero">
+      <a className="skip" href="#me">Skip to content</a>
+      <header className="hero" id="top">
         <nav className="wrap nav" aria-label="Main">
           <a href="#top" className="name">{person.name}</a>
           <div>
-            <a href="#story">Journey</a>
-            <a href="#changes">Work</a>
-            <a href="#work">Projects</a>
-            <a href="#writing">Blog</a>
-            <a href="#contact">Contact</a>
+            <a href="#work">Work</a>
+            <a href="#projects">Projects</a>
+            <a href="#blog">Blog</a>
+            <a href="#chat" className="cta">Want to chat?</a>
           </div>
         </nav>
-        <Journey />
+        <div className="wrap intro">
+          <h1>From Hyderabad to Palo&nbsp;Alto, the long way round.</h1>
+          <p className="lead">
+            I’m Shravani. I work in data science, I keep coming back to finance, and I love the piano, a good hike, and almost anything that swims or flies.
+          </p>
+        </div>
+        <RouteMap />
       </header>
 
-      <main className="wrap">
-        <section id="me">
-          <h2>Get me started on</h2>
-          <p className="loves">
-            sea creatures, airplanes, animals in general, statistics, a good trail, or the piano. I can go on for a while.
-          </p>
+      <main>
+        <section id="me" className="wrap me">
+          <div>
+            <h2>Get me started on</h2>
+            <p className="loves">
+              markets, statistics, sea creatures, airplanes, animals in general, a good trail, or the piano.
+            </p>
+          </div>
+          <Piano />
         </section>
 
-        <section id="changes">
-          <h2>What my work has changed</h2>
-          <ul className="rows changes">
-            {changes.map(c => (
-              <li key={c.result}>
-                <h3>{c.result}</h3>
-                <p>{c.how}</p>
-                <span>{c.where}</span>
-              </li>
-            ))}
-          </ul>
+        <section id="work" className="tint">
+          <div className="wrap">
+            <h2>Some things I’ve worked on</h2>
+            <ul className="rows">
+              {jobs.map(j => (
+                <li key={j.what}>
+                  <h3>{j.what}</h3>
+                  <p>{j.how}</p>
+                  <span>{j.where}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
-        <section id="work">
-          <h2>Questions I got curious about</h2>
+        <section id="projects" className="wrap">
+          <h2>Questions I got curious about, mostly in finance</h2>
           <article className="feature">
             <div>
               <h3>Does the market always bounce back after a big drop?</h3>
@@ -74,42 +86,49 @@ export default function App() {
           </ul>
         </section>
 
-        <section id="tools" className="split">
-          <h2>Small tools I’ve made</h2>
-          <ul className="plain">
-            {tools.map(t => (
-              <li key={t.name}>
-                <h3><a href={t.url}>{t.name}</a></h3>
-                <p>{t.text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="writing" className="split">
+        <section id="blog" className="wrap pair">
           <div>
             <h2>My blog</h2>
-            <p><a href={person.medium}>All my posts on Medium</a></p>
+            <ul className="plain">
+              {writing.map(w => (
+                <li key={w.url}>
+                  <h3><a href={w.url}>{w.title}</a></h3>
+                  <p>{w.where}</p>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="plain">
-            {writing.map(w => (
-              <li key={w.url}>
-                <h3><a href={w.url}>{w.title}</a></h3>
-                <p>{w.where}</p>
-              </li>
-            ))}
-          </ul>
+          <div>
+            <h2>Small tools I’ve made</h2>
+            <ul className="plain">
+              {tools.map(t => (
+                <li key={t.name}>
+                  <h3><a href={t.url}>{t.name}</a></h3>
+                  <p>{t.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="chat" className="talk">
+          <div className="wrap pair">
+            <div>
+              <h2>Want to chat?</h2>
+              <p className="lead">Tell me who you are and pick a time for a call.</p>
+            </div>
+            <Chat />
+          </div>
         </section>
       </main>
 
-      <footer id="contact">
+      <footer>
         <div className="wrap">
-          <h2>Say hello</h2>
-          <p className="lead"><a href={`mailto:${person.email}`}>{person.email}</a></p>
-          <p>
-            <a href={person.linkedin}>LinkedIn</a>
-            <a href={person.github}>GitHub</a>
-          </p>
+          <span>{person.name}, Palo Alto</span>
+          <a href={`mailto:${person.email}`}>Email</a>
+          <a href={person.linkedin}>LinkedIn</a>
+          <a href={person.github}>GitHub</a>
+          <a href={person.medium}>Medium</a>
         </div>
       </footer>
     </>
