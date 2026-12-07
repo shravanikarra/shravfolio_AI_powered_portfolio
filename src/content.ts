@@ -8,6 +8,74 @@ export const person = {
   medium: 'https://medium.com/@kindlingthoughts',
 };
 
+export interface Stop {
+  place: string;
+  when?: string;
+  text: string;
+  at: [number, number]; // longitude, latitude
+  zoom: number;
+}
+
+const bangalore: [number, number] = [77.59, 12.97];
+
+export const journey: Stop[] = [
+  {
+    place: 'Hyderabad',
+    text: 'I was born here, and this is where the route begins.',
+    at: [78.49, 17.39],
+    zoom: 2.6,
+  },
+  {
+    place: 'Manipal',
+    when: '2014 to 2018',
+    text: 'Four years of instrumentation and control engineering: sensors, signals, and machines that have to measure things right.',
+    at: [74.79, 13.35],
+    zoom: 3.4,
+  },
+  {
+    place: 'Bangalore',
+    when: '2018 to 2019',
+    text: 'My first job, at KPMG, building data pipelines for consumer goods, pharma and financial clients.',
+    at: bangalore,
+    zoom: 3.4,
+  },
+  {
+    place: 'Nanjing',
+    when: 'While at KPMG',
+    text: 'I was one of the youngest people at KPMG India to be sent here, to work with a global bank.',
+    at: [118.8, 32.06],
+    zoom: 1.5,
+  },
+  {
+    place: 'Bangalore, again',
+    when: '2020 to 2023',
+    text: 'Goldman Sachs, building metrics for Global Markets. I saw how many smart investments were not open to everyone.',
+    at: bangalore,
+    zoom: 1.7,
+  },
+  {
+    place: 'Durham, North Carolina',
+    when: '2023 to 2024',
+    text: 'A master’s at Duke, and a spell as teaching assistant for Fraud Analytics. Go Blue Devils.',
+    at: [-78.9, 35.99],
+    zoom: 1.15,
+  },
+  {
+    place: 'Normal, Illinois',
+    when: 'From 2024, for two years',
+    text: 'Inside Rivian’s factory, linking its data from the ground up. When a station wasn’t sending data, I sometimes fixed the PLC that runs it myself. Then I moved into factory quality.',
+    at: [-88.99, 40.51],
+    zoom: 2.4,
+  },
+  {
+    place: 'Palo Alto, California',
+    when: 'Now',
+    text: 'Senior Data Scientist in field quality and reliability. I used to study how vehicles get built. Now I study how they hold up on the road.',
+    at: [-122.14, 37.44],
+    zoom: 2,
+  },
+];
+
 export interface Change {
   result: string;
   how: string;
@@ -17,17 +85,12 @@ export interface Change {
 export const changes: Change[] = [
   {
     result: 'Three teams work from one set of defect data',
-    how: 'I designed a data model that links each failure to its part, vehicle and supplier. Inspection, factory and field teams all use it.',
+    how: 'I designed the model that links each failure to its part, vehicle and supplier. Inspection, factory and field teams all use it.',
     where: 'Rivian',
   },
   {
     result: 'Problems took 30% less time to contain',
-    how: 'I automated daily defect reporting for a vehicle launch and sent each alert to the right people in Slack.',
-    where: 'Rivian',
-  },
-  {
-    result: 'The factory careline became 40% more efficient',
-    how: 'I built analytics across five factory shops, from assembly to the end of the line.',
+    how: 'I automated daily defect reporting for a vehicle launch and sent each alert to the right people.',
     where: 'Rivian',
   },
   {
@@ -36,48 +99,9 @@ export const changes: Change[] = [
     where: 'Goldman Sachs',
   },
   {
-    result: 'Dashboards refreshed in a quarter of the time',
-    how: 'I moved the data models for two financial products to a new platform, and trained a team of 11 on our modeling tools.',
-    where: 'Goldman Sachs',
-  },
-  {
     result: 'HR data arrived with 70% less delay',
     how: 'I found and fixed the data quality problems that were holding it up.',
     where: 'KPMG',
-  },
-];
-
-export interface Chapter {
-  years: string;
-  place: string;
-  text: string;
-}
-
-export const story: Chapter[] = [
-  {
-    years: '2014 to 2018',
-    place: 'Manipal, India',
-    text: 'I studied instrumentation and control engineering, which is mostly about measuring things properly. I still measure things for a living, only now they are in data.',
-  },
-  {
-    years: '2018 to 2019',
-    place: 'KPMG, Bangalore',
-    text: 'In my first job I built data pipelines for consumer goods, pharma and financial services clients.',
-  },
-  {
-    years: '2020 to 2023',
-    place: 'Goldman Sachs, Bangalore',
-    text: 'I built metrics and data models for Global Markets. I also saw how many smart investment opportunities were not open to everyone.',
-  },
-  {
-    years: '2023 to 2024',
-    place: 'Duke University, Durham',
-    text: 'I moved to the US for a Master of Quantitative Management at the Fuqua School of Business, and worked as a teaching assistant for Fraud Analytics.',
-  },
-  {
-    years: '2024 to now',
-    place: 'Rivian, Palo Alto',
-    text: 'I joined Rivian after Duke, and today I am a Senior Data Scientist. I estimate warranty costs, connect data across teams, and match engineers to the parts they look after. My first US paycheck also got me investing, so markets keep turning up in my side projects.',
   },
 ];
 

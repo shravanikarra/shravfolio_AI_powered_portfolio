@@ -1,41 +1,37 @@
-import EngineerMap from './EngineerMap';
 import Interval from './Interval';
-import { changes, person, story, tools, work, writing } from './content';
+import Journey from './Journey';
+import { changes, person, tools, work, writing } from './content';
 
 const SELLOFF = 'https://github.com/shravanikarra/big-selloff-next-day';
 
 export default function App() {
   return (
     <>
-      <a className="skip" href="#changes">Skip to content</a>
+      <a className="skip" href="#me">Skip the journey</a>
       <header className="hero">
         <nav className="wrap nav" aria-label="Main">
           <a href="#top" className="name">{person.name}</a>
           <div>
-            <a href="#changes">Results</a>
-            <a href="#story">Story</a>
+            <a href="#story">Journey</a>
+            <a href="#changes">Work</a>
             <a href="#work">Projects</a>
-            <a href="#writing">Writing</a>
+            <a href="#writing">Blog</a>
             <a href="#contact">Contact</a>
           </div>
         </nav>
-        <div className="wrap hero-grid" id="top">
-          <div>
-            <h1>I use data to make the case, then make the change.</h1>
-            <p className="lead">
-              I’m Shravani, a Senior Data Scientist at Rivian. For more than seven years I’ve brought scattered data together, shown teams what it says, and built the tools they use to act on it.
-            </p>
-            <p className="lead">
-              The map is one example: a small version of a project that matched every part to its engineers and recommended who was closest.
-            </p>
-          </div>
-          <EngineerMap />
-        </div>
+        <Journey />
       </header>
 
       <main className="wrap">
+        <section id="me">
+          <h2>Get me started on</h2>
+          <p className="loves">
+            sea creatures, airplanes, animals in general, statistics, a good trail, or the piano. I can go on for a while.
+          </p>
+        </section>
+
         <section id="changes">
-          <h2>What changed</h2>
+          <h2>What my work has changed</h2>
           <ul className="rows changes">
             {changes.map(c => (
               <li key={c.result}>
@@ -47,23 +43,8 @@ export default function App() {
           </ul>
         </section>
 
-        <section id="story" className="split">
-          <h2>My story</h2>
-          <ol className="story">
-            {story.map(c => (
-              <li key={c.place}>
-                <div>
-                  <h3>{c.place}</h3>
-                  <p className="years">{c.years}</p>
-                </div>
-                <p>{c.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
         <section id="work">
-          <h2>Other questions I’ve explored</h2>
+          <h2>Questions I got curious about</h2>
           <article className="feature">
             <div>
               <h3>Does the market always bounce back after a big drop?</h3>
@@ -107,7 +88,7 @@ export default function App() {
 
         <section id="writing" className="split">
           <div>
-            <h2>Writing</h2>
+            <h2>My blog</h2>
             <p><a href={person.medium}>All my posts on Medium</a></p>
           </div>
           <ul className="plain">
@@ -123,7 +104,7 @@ export default function App() {
 
       <footer id="contact">
         <div className="wrap">
-          <h2>Have a point to prove with data?</h2>
+          <h2>Say hello</h2>
           <p className="lead"><a href={`mailto:${person.email}`}>{person.email}</a></p>
           <p>
             <a href={person.linkedin}>LinkedIn</a>

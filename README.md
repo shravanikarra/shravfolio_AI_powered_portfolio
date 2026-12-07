@@ -6,7 +6,7 @@ A one-page site built with React, TypeScript and Vite. It needs no API keys.
 
 ## Update the content
 
-Most of the text is in `src/content.ts`: story, projects, tools and writing. The opening and the featured project are in `src/App.tsx`.
+Most of the text is in `src/content.ts`: the journey, work, projects, tools and blog posts. The opening line is in `src/Journey.tsx`, and the interests and featured project are in `src/App.tsx`.
 
 ## Run it
 
