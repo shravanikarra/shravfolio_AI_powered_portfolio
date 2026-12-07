@@ -8,6 +8,45 @@ export const person = {
   medium: 'https://medium.com/@kindlingthoughts',
 };
 
+export interface Change {
+  result: string;
+  how: string;
+  where: string;
+}
+
+export const changes: Change[] = [
+  {
+    result: 'Three teams work from one set of defect data',
+    how: 'I designed a data model that links each failure to its part, vehicle and supplier. Inspection, factory and field teams all use it.',
+    where: 'Rivian',
+  },
+  {
+    result: 'Problems took 30% less time to contain',
+    how: 'I automated daily defect reporting for a vehicle launch and sent each alert to the right people in Slack.',
+    where: 'Rivian',
+  },
+  {
+    result: 'The factory careline became 40% more efficient',
+    how: 'I built analytics across five factory shops, from assembly to the end of the line.',
+    where: 'Rivian',
+  },
+  {
+    result: '50% more people used the dashboards',
+    how: 'I redesigned them so anyone could go from the summary down to the detail behind it.',
+    where: 'Goldman Sachs',
+  },
+  {
+    result: 'Dashboards refreshed in a quarter of the time',
+    how: 'I moved the data models for two financial products to a new platform, and trained a team of 11 on our modeling tools.',
+    where: 'Goldman Sachs',
+  },
+  {
+    result: 'HR data arrived with 70% less delay',
+    how: 'I found and fixed the data quality problems that were holding it up.',
+    where: 'KPMG',
+  },
+];
+
 export interface Chapter {
   years: string;
   place: string;
@@ -28,7 +67,7 @@ export const story: Chapter[] = [
   {
     years: '2020 to 2023',
     place: 'Goldman Sachs, Bangalore',
-    text: 'I built metrics and data models for Global Markets, and trained a team of 11 on our data modeling tools. I also saw how many smart investment opportunities were not open to everyone.',
+    text: 'I built metrics and data models for Global Markets. I also saw how many smart investment opportunities were not open to everyone.',
   },
   {
     years: '2023 to 2024',
@@ -38,7 +77,7 @@ export const story: Chapter[] = [
   {
     years: '2024 to now',
     place: 'Rivian, Palo Alto',
-    text: 'I joined Rivian after Duke, and today I am a Senior Data Scientist. I estimate when parts will fail and what that will cost. My first US paycheck also got me investing, so markets keep turning up in my side projects.',
+    text: 'I joined Rivian after Duke, and today I am a Senior Data Scientist. I estimate warranty costs, connect data across teams, and match engineers to the parts they look after. My first US paycheck also got me investing, so markets keep turning up in my side projects.',
   },
 ];
 

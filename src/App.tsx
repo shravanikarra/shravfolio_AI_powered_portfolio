@@ -1,38 +1,52 @@
+import EngineerMap from './EngineerMap';
 import Interval from './Interval';
-import LifeCurve from './LifeCurve';
-import { person, story, tools, work, writing } from './content';
+import { changes, person, story, tools, work, writing } from './content';
 
 const SELLOFF = 'https://github.com/shravanikarra/big-selloff-next-day';
 
 export default function App() {
   return (
     <>
-      <a className="skip" href="#story">Skip to content</a>
+      <a className="skip" href="#changes">Skip to content</a>
       <header className="hero">
         <nav className="wrap nav" aria-label="Main">
           <a href="#top" className="name">{person.name}</a>
           <div>
+            <a href="#changes">Results</a>
             <a href="#story">Story</a>
-            <a href="#work">Work</a>
+            <a href="#work">Projects</a>
             <a href="#writing">Writing</a>
             <a href="#contact">Contact</a>
           </div>
         </nav>
         <div className="wrap hero-grid" id="top">
           <div>
-            <h1>I work out how long things last.</h1>
+            <h1>I use data to make the case, then make the change.</h1>
             <p className="lead">
-              I’m Shravani, a Senior Data Scientist at Rivian. I estimate when vehicle parts will fail, so teams can plan for it.
+              I’m Shravani, a Senior Data Scientist at Rivian. For more than seven years I’ve brought scattered data together, shown teams what it says, and built the tools they use to act on it.
             </p>
             <p className="lead">
-              The same question turns up everywhere. How long will a customer stay? When will a loan go bad? Move the slider to see how I think about it.
+              The map is one example: a small version of a project that matched every part to its engineers and recommended who was closest.
             </p>
           </div>
-          <LifeCurve />
+          <EngineerMap />
         </div>
       </header>
 
       <main className="wrap">
+        <section id="changes">
+          <h2>What changed</h2>
+          <ul className="rows changes">
+            {changes.map(c => (
+              <li key={c.result}>
+                <h3>{c.result}</h3>
+                <p>{c.how}</p>
+                <span>{c.where}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section id="story" className="split">
           <h2>My story</h2>
           <ol className="story">
@@ -49,7 +63,7 @@ export default function App() {
         </section>
 
         <section id="work">
-          <h2>Questions I’ve worked on</h2>
+          <h2>Other questions I’ve explored</h2>
           <article className="feature">
             <div>
               <h3>Does the market always bounce back after a big drop?</h3>
@@ -109,7 +123,7 @@ export default function App() {
 
       <footer id="contact">
         <div className="wrap">
-          <h2>Have a question worth measuring?</h2>
+          <h2>Have a point to prove with data?</h2>
           <p className="lead"><a href={`mailto:${person.email}`}>{person.email}</a></p>
           <p>
             <a href={person.linkedin}>LinkedIn</a>
