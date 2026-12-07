@@ -135,7 +135,7 @@ export default function RouteMap() {
         ))}
         <path
           transform={`translate(${plane.xy[0]} ${plane.xy[1]}) rotate(${plane.angle + (back ? 180 : 0)}) scale(${1.35 * size})`}
-          className="plane"
+          className={Number.isInteger(t) && route[t] === active ? 'plane landed' : 'plane'}
           d="M0-12c1.4 0 2 2 2 4v4l10 6v3L2 2v6l3 2.5V13l-5-1.5L-5 13v-2.5L-2 8V2l-10 3V2l10-6v-4c0-2 .6-4 2-4Z"
         />
       </svg>

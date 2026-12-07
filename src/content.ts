@@ -15,7 +15,7 @@ export interface Place {
   id: string;
   name: string;
   at: [number, number]; // longitude, latitude
-  side: 'left' | 'right' | 'above' | 'below'; // where its label sits on the map
+  side: 'left' | 'right' | 'lower-right' | 'above' | 'below'; // where its label sits on the map
   parts: { when: string; text: string }[];
 }
 
@@ -24,7 +24,7 @@ export const places: Place[] = [
     id: 'hyderabad',
     name: 'Hyderabad',
     at: [78.49, 17.39],
-    side: 'above',
+    side: 'right',
     parts: [{ when: 'Where it starts', text: 'I was born here.' }],
   },
   {
@@ -38,7 +38,7 @@ export const places: Place[] = [
     id: 'bangalore',
     name: 'Bangalore',
     at: [77.59, 12.97],
-    side: 'right',
+    side: 'lower-right',
     parts: [
       { when: 'KPMG, 2018 to 2019', text: 'My first job, working with various banks and other clients.' },
       { when: 'Goldman Sachs, 2020 to 2023', text: 'My next stop was one of those banks, on the Global Markets data engineering team.' },

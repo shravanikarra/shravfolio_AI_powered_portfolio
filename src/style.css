@@ -50,13 +50,15 @@ svg text { font: 500 16px 'Familjen Grotesk Variable', system-ui, sans-serif; fi
 .map .flown { fill: none; stroke: var(--marigold); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .map .city { fill: #fff; transition: r 0.2s; }
 .map .city.on { fill: var(--marigold); stroke: #fff; stroke-width: 3; vector-effect: non-scaling-stroke; }
-.map .plane { fill: #fff; stroke: var(--ink); stroke-width: 1; }
+.map .plane { fill: #fff; stroke: var(--ink); stroke-width: 1; transition: opacity 0.25s; }
+.map .landed { opacity: 0; }
 .map :focus-visible { outline-color: #fff; }
 .places button { position: absolute; padding: 0.1rem 0.5rem; border: 0; border-radius: 1rem; background: rgb(23 48 46 / 0.72); color: #fff; font: inherit; font-size: 1.05rem; line-height: 1.4; white-space: nowrap; cursor: pointer; }
-.places .right { transform: translate(1.1rem, -40%); }
-.places .left { transform: translate(calc(-100% - 1.1rem), -40%); }
-.places .above { transform: translate(-50%, calc(-100% - 1.1rem)); }
-.places .below { transform: translate(-35%, 1.1rem); }
+.places .right { transform: translate(0.9rem, -55%); }
+.places .lower-right { transform: translate(0.9rem, 0); }
+.places .left { transform: translate(calc(-100% - 0.9rem), -30%); }
+.places .above { transform: translate(-50%, calc(-100% - 0.7rem)); }
+.places .below { transform: translate(-35%, 0.8rem); }
 .places button[aria-pressed='true'] { background: var(--marigold); color: var(--ink); font-weight: 700; }
 .card { position: absolute; left: 35%; top: 46%; width: min(24rem, 29%); min-width: 18rem; }
 .card > div { padding: 1.1rem 1.35rem 1.25rem; border-radius: 0.9rem; background: #fff; }
@@ -144,7 +146,7 @@ footer :focus-visible { outline-color: #fff; }
   #projects .rows span { text-align: left; }
   .map { padding-block: 1rem 1.5rem; }
   .places { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 1rem 1.5rem 0; }
-  .places button.left, .places button.right, .places button.above, .places button.below { transform: none; }
+  .places button.left, .places button.right, .places button.lower-right, .places button.above, .places button.below { transform: none; }
   .places button { position: static; padding: 0.4rem 0.85rem; }
   .places button[aria-pressed='false'] { background: rgb(255 255 255 / 0.14); }
   .card { position: static; width: auto; margin: 1rem 1.5rem 0; }

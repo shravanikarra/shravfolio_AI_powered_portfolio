@@ -71,7 +71,7 @@ export default function Chat() {
     );
   }
 
-  const title = `${who.title}: ${name.trim()} and Shravani`;
+  const title = `${who.title}: ${name.trim()} and Shrav`;
   const details = `${name.trim()} (${email.trim()})\n${who.label}\n\nRequested from ${window.location.host}`;
   const invite = time && `https://calendar.google.com/calendar/render?${new URLSearchParams({
     action: 'TEMPLATE',
@@ -81,7 +81,7 @@ export default function Chat() {
     add: person.email,
   })}`;
   const when = time && show(time, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
-  const mail = time && `mailto:${person.email}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`Hi Shravani,\n\nCould we talk on ${when}?\n\n${details}`)}`;
+  const mail = time && `mailto:${person.email}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`Hi Shrav,\n\nCould we talk on ${when}?\n\n${details}`)}`;
 
   return (
     <div className="chat">
