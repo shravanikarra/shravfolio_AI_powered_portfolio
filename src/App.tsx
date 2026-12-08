@@ -23,7 +23,7 @@ export default function App() {
         <div className="wrap intro">
           <h1>From Hyderabad to Palo&nbsp;Alto, the long way round.</h1>
           <p className="lead">
-            Hi, I’m Shrav! I’m a data scientist. I bring together data from different places, build it up from raw tables to models, and help teams use it to change how they work. So far that’s been in finance and in making electric vehicles.
+            Hi, I’m Shrav! I’m a data scientist with two favorite questions: “What happens next?” and “Are we sure?” I use statistics and machine learning to chase both, from financial markets to electric vehicles.
           </p>
         </div>
         <RouteMap />
