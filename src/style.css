@@ -144,21 +144,31 @@ footer :focus-visible { outline-color: #fff; }
   .pair, .me, .feature { grid-template-columns: minmax(0, 1fr); }
   .rows li { grid-template-columns: minmax(0, 1fr); }
   #projects .rows span { text-align: left; }
-  .map { padding-block: 1rem 1.5rem; }
-  .places { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 1rem 1.5rem 0; }
+  .map { padding-bottom: 1.5rem; }
+  .places { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 1.5rem 0; }
   .places button.left, .places button.right, .places button.lower-right, .places button.above, .places button.below { transform: none; }
-  .places button { position: static; padding: 0.4rem 0.85rem; }
+  .places button { position: static; padding: 0.5rem 0.95rem; border-radius: 2rem; }
   .places button[aria-pressed='false'] { background: rgb(255 255 255 / 0.14); }
   .card { position: static; width: auto; margin: 1rem 1.5rem 0; }
-  .hint { position: static; padding: 0.75rem 1.5rem 0; }
+  .hint { position: static; padding: 1rem 1.5rem 0; }
   .hint .mouse { display: none; }
   .hint .touch { display: inline; }
 }
 @media (max-width: 34rem) {
   .interval text { font-size: 21px; }
   .fields { grid-template-columns: minmax(0, 1fr); }
-  .nav div { gap: 0.25rem 1rem; }
-  .card > div { min-height: 14rem; }
+  .nav { gap: 0.25rem 1.5rem; padding-block: 0.9rem 0.4rem; }
+  .nav div { display: contents; }
+  .nav .name { margin-right: auto; }
+  .nav .cta { order: -1; }
+  .nav .name { order: -2; }
+  .nav a:not(.name, .cta) { padding-block: 0.55rem; }
+  .card { min-height: 14rem; }
+  .rows li, .plain li { position: relative; }
+  .rows h3 a::after, .plain h3 a::after { content: ''; position: absolute; inset: -0.4rem 0; }
+  .feature a { display: inline-block; padding-block: 0.4rem; }
+  footer span { width: 100%; }
+  footer a { padding-block: 0.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

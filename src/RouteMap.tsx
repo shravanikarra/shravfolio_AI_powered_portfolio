@@ -58,7 +58,7 @@ export default function RouteMap() {
   const [active, setActive] = useState('palo-alto');
   const [t, setT] = useState(0);
   const [back, setBack] = useState(false);
-  const [size, setSize] = useState(1);
+  const [phone, setPhone] = useState(false);
   const now = useRef(0);
   const frame = useRef(0);
 
@@ -92,9 +92,8 @@ export default function RouteMap() {
     return () => cancelAnimationFrame(frame.current);
   }, [fly]);
 
-  // On a phone the map is small, so draw the plane and the dots larger
   useEffect(() => {
-    const fit = () => setSize(window.innerWidth < 600 ? 2.2 : 1);
+    const fit = () => setPhone(window.innerWidth < 600);
     fit();
     window.addEventListener('resize', fit);
     return () => window.removeEventListener('resize', fit);
@@ -108,17 +107,25 @@ export default function RouteMap() {
     fly(visits.reduce((a, b) => (Math.abs(b - now.current) < Math.abs(a - now.current) ? b : a)), 350);
   };
 
+  const plane = pointAt(t);
+
+  // A phone shows a closer view that follows the plane. Larger screens show the whole route.
+  const view = phone ? { w: 560, h: 400 } : { w: W, h: H };
+  const size = phone ? 1.35 : 1;
+  const within = (value: number, max: number) => Math.min(Math.max(value, 0), max);
+  const left = within(plane.xy[0] - view.w / 2, W - view.w);
+  const top = within(plane.xy[1] - view.h / 2, H - view.h);
+
   const hover = (e: PointerEvent<SVGSVGElement>) => {
     const box = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - box.left) / box.width) * W;
-    const y = ((e.clientY - box.top) / box.height) * H;
+    const x = left + ((e.clientX - box.left) / box.width) * view.w;
+    const y = top + ((e.clientY - box.top) / box.height) * view.h;
     const near = dots
       .map(d => ({ id: d.id, gap: Math.hypot(d.xy[0] - x, d.xy[1] - y) }))
       .sort((a, b) => a.gap - b.gap)[0];
     if (near.gap < 24) visit(near.id);
   };
 
-  const plane = pointAt(t);
   const flown =
     legs.slice(0, plane.leg).map(l => draw(l.points)).join('') +
     draw([...legs[plane.leg].points.slice(0, plane.k + 1), plane.xy]);
@@ -126,7 +133,7 @@ export default function RouteMap() {
 
   return (
     <div className="map">
-      <svg viewBox={`0 0 ${W} ${H}`} onPointerMove={hover} onPointerDown={hover} aria-hidden="true">
+      <svg viewBox={`${left} ${top} ${view.w} ${view.h}`} onPointerMove={hover} onPointerDown={hover} aria-hidden="true">
         <path d={landPath} className="land" />
         <path d={whole} className="ahead" />
         <path d={flown} className="flown" />
@@ -139,6 +146,7 @@ export default function RouteMap() {
           d="M0-12c1.4 0 2 2 2 4v4l10 6v3L2 2v6l3 2.5V13l-5-1.5L-5 13v-2.5L-2 8V2l-10 3V2l10-6v-4c0-2 .6-4 2-4Z"
         />
       </svg>
+      <p className="hint"><span className="mouse">Hover over a place</span><span className="touch">Tap a place to fly there</span></p>
       <div className="places" role="group" aria-label="Places I have lived, studied and worked">
         {dots.map(d => (
           <button
@@ -166,7 +174,6 @@ export default function RouteMap() {
           ))}
         </div>
       </div>
-      <p className="hint"><span className="mouse">Hover over a place</span><span className="touch">Tap a place</span></p>
     </div>
   );
 }
