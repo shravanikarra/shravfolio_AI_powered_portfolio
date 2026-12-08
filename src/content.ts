@@ -90,14 +90,14 @@ export interface Job {
 
 export const jobs: Job[] = [
   {
-    what: 'Data models for Global Markets',
-    how: 'End to end, from raw data to fact, dimension and aggregate tables, for Prime Brokerage, Synthetics and Equities.',
-    where: 'Goldman Sachs',
-  },
-  {
     what: 'Estimating warranty costs',
     how: 'Weibull and power-law models of when parts fail, which Finance uses for its projections.',
     where: 'Rivian',
+  },
+  {
+    what: 'Data models for Global Markets',
+    how: 'End to end, from raw data to fact, dimension and aggregate tables, for Prime Brokerage, Synthetics and Equities.',
+    where: 'Goldman Sachs',
   },
   {
     what: 'Linking defect data',
